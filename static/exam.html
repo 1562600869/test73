@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开始考试 - 在线考试系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>在线考试</h1>
+        </header>
+        
+        <main>
+            <div id="startExamSection" class="card">
+                <div class="start-exam-form">
+                    <h2>准备开始考试</h2>
+                    <div class="warning-banner">
+                        注意：考试过程中切换标签页超过3次将自动交卷！
+                    </div>
+                    <div class="form-group">
+                        <label>题目数量</label>
+                        <input type="number" id="questionCount" class="form-control" value="10" min="1" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label>考试时长（分钟）</label>
+                        <input type="number" id="examDuration" class="form-control" value="30" min="1" max="180">
+                    </div>
+                    <button id="startExamBtn" class="btn btn-success">开始考试</button>
+                </div>
+            </div>
+            
+            <div id="examSection" class="card" style="display: none;">
+                <div class="exam-header">
+                    <div>
+                        <h3>正在进行考试</h3>
+                        <div id="tabSwitchWarning" style="color: #dc3545; font-size: 0.9rem; margin-top: 5px; display: none;">
+                            标签页切换次数：<span id="switchCount">0</span>/3
+                        </div>
+                    </div>
+                    <div class="timer" id="timer">30:00</div>
+                </div>
+                
+                <div class="exam-content">
+                    <div class="question-number">第 <span id="currentQuestionNum">1</span> 题，共 <span id="totalQuestions">10</span> 题</div>
+                    <div class="exam-question" id="questionText"></div>
+                    <div class="options-container" id="optionsContainer"></div>
+                </div>
+                
+                <div class="navigation">
+                    <button id="prevBtn" class="btn btn-secondary" disabled>上一题</button>
+                    <div class="question-nav" id="questionNav"></div>
+                    <button id="nextBtn" class="btn btn-primary">下一题</button>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: right;">
+                    <button id="submitBtn" class="btn btn-success">提交试卷</button>
+                </div>
+            </div>
+            
+            <div id="resultSection" class="card" style="display: none;">
+                <div class="result-card">
+                    <h2>考试完成！</h2>
+                    <div class="score-display"><span id="score">0</span> / <span id="totalScore">100</span></div>
+                    <div class="score-details">
+                        <div class="score-item">
+                            <h4>正确题数</h4>
+                            <p id="correctCount">0</p>
+                        </div>
+                        <div class="score-item">
+                            <h4>用时</h4>
+                            <p id="timeUsed">0:00</p>
+                        </div>
+                        <div class="score-item">
+                            <h4>正确率</h4>
+                            <p id="accuracy">0%</p>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <a href="index.html" class="btn btn-secondary">返回首页</a>
+                        <button id="reviewBtn" class="btn btn-primary">查看答案解析</button>
+                    </div>
+                </div>
+                
+                <div id="answerReview" class="answer-review" style="display: none;">
+                    <h3 style="margin-bottom: 20px;">答案解析</h3>
+                    <div id="reviewContent"></div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2024 在线考试系统</p>
+        </footer>
+    </div>
+    
+    <script src="exam.js"></script>
+</body>
+</html>

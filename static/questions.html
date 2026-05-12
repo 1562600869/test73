@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>题目管理 - 在线考试系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>题目管理</h1>
+        </header>
+        
+        <main>
+            <div style="margin-bottom: 20px;">
+                <a href="index.html" class="btn btn-secondary btn-sm">返回首页</a>
+                <button id="addQuestionBtn" class="btn btn-primary btn-sm" style="margin-left: 10px;">添加题目</button>
+            </div>
+            
+            <div class="card">
+                <h2>题目列表</h2>
+                <div id="questionList" class="question-list">
+                    <div class="empty-state">
+                        <p>暂无题目，点击上方按钮添加</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2024 在线考试系统</p>
+        </footer>
+    </div>
+    
+    <div id="questionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">添加题目</h3>
+                <button class="close">&times;</button>
+            </div>
+            <form id="questionForm">
+                <input type="hidden" id="questionId">
+                <div class="form-group">
+                    <label>题目类型</label>
+                    <select id="questionType" class="form-control" required>
+                        <option value="single">单选题</option>
+                        <option value="multiple">多选题</option>
+                        <option value="judge">判断题</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>题目内容</label>
+                    <textarea id="questionText" class="form-control" required></textarea>
+                </div>
+                <div class="form-group" id="optionsGroup">
+                    <label>选项（每行一个）</label>
+                    <textarea id="questionOptions" class="form-control" placeholder="A. 选项1&#10;B. 选项2&#10;C. 选项3&#10;D. 选项4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>正确答案</label>
+                    <input type="text" id="questionAnswer" class="form-control" placeholder="单选：A，多选：A,B，判断：对/错" required>
+                </div>
+                <div class="form-group">
+                    <label>分值</label>
+                    <input type="number" id="questionScore" class="form-control" value="10" min="1" required>
+                </div>
+                <div class="button-group" style="justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary close">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="questions.js"></script>
+</body>
+</html>

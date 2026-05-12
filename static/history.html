@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成绩历史 - 在线考试系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>成绩历史</h1>
+        </header>
+        
+        <main>
+            <div style="margin-bottom: 20px;">
+                <a href="index.html" class="btn btn-secondary btn-sm">返回首页</a>
+            </div>
+            
+            <div class="card">
+                <h2>考试记录</h2>
+                <div id="historyList">
+                    <div class="empty-state">
+                        <p>暂无考试记录</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2024 在线考试系统</p>
+        </footer>
+    </div>
+    
+    <div id="detailModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3>考试详情</h3>
+                <button class="close">&times;</button>
+            </div>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+    
+    <script src="history.js"></script>
+</body>
+</html>
